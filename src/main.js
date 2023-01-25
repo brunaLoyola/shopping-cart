@@ -6,9 +6,32 @@ import { createProductElement } from './helpers/shopFunctions';
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 const section = document.querySelector('.products');
 
-const produto = await fetchProductsList('computador');
+const verificaTrue = () => {
+  const carregando = document.createElement('h1');
+  carregando.className = ('loading');
+  carregando.innerHTML = 'Carregando...';
+  section.appendChild(carregando);
+};
+const verificaFalse = () => {
+  const carregando = document.querySelector('.loading');
+  section.removeChild(carregando);
+};
 
-produto.forEach((prod) => {
-  const add = createProductElement(prod);
-  section.appendChild(add);
-});
+const listaProdutos = async () => {
+  try {
+    verificaTrue();
+    const produto = await fetchProductsList('computador');
+    produto.forEach((prod) => {
+      const add = createProductElement(prod);
+      section.appendChild(add);
+    });
+  } catch {
+    const erro = document.createElement('h1');
+    erro.className = ('error');
+    erro.innerHTML = 'Algum erro ocorreu, recarregue a página e tente novamente';
+    section.appendChild(erro);
+  }
+  verificaFalse();
+};
+
+listaProdutos();
