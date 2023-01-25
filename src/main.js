@@ -12,5 +12,3 @@ produto.forEach((prod) => {
   const add = createProductElement(prod);
   section.appendChild(add);
 });
-
-createProductElement(product);
