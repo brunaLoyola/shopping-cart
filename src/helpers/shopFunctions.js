@@ -1,5 +1,5 @@
-import { removeCartID } from './cartFunctions';
-
+import { removeCartID, saveCartID } from './cartFunctions';
+import { fetchProduct } from './fetchFunctions';
 // Esses comentários que estão antes de cada uma das funções são chamados de JSdoc,
 // experimente passar o mouse sobre o nome das funções e verá que elas possuem descrições!
 
@@ -91,6 +91,14 @@ export const createCartProductElement = ({ id, title, price, pictures }) => {
   return li;
 };
 
+const clicando = async (evento) => {
+  const botaoClicado = evento.target.parentNode;
+  const id = botaoClicado.querySelector('span').innerText;
+  saveCartID(id);
+  const elemento = createCartProductElement(await fetchProduct(id));
+  document.querySelector('.cart__products').appendChild(elemento);
+};
+
 /**
  * Função responsável por criar e retornar o elemento do produto.
  * @param {Object} product - Objeto do produto.
@@ -122,6 +130,8 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
     'Adicionar ao carrinho!',
   );
   section.appendChild(cartButton);
+
+  cartButton.addEventListener('click', clicando);
 
   return section;
 };
