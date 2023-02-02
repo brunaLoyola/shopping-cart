@@ -1,4 +1,4 @@
-import { removeCartID, saveCartID } from './cartFunctions';
+import { removeCartID, saveCartID, priceTotal } from './cartFunctions';
 import { fetchProduct } from './fetchFunctions';
 // Esses comentários que estão antes de cada uma das funções são chamados de JSdoc,
 // experimente passar o mouse sobre o nome das funções e verá que elas possuem descrições!
@@ -48,6 +48,7 @@ export const getIdFromProduct = (product) => (
 const removeCartProduct = (li, id) => {
   li.remove();
   removeCartID(id);
+  priceTotal();
 };
 
 /**
@@ -77,7 +78,6 @@ export const createCartProductElement = ({ id, title, price, pictures }) => {
   const priceElement = createCustomElement('span', 'product__price', 'R$ ');
   priceElement.appendChild(createCustomElement('span', 'product__price__value', price));
   infoContainer.appendChild(priceElement);
-
   li.appendChild(infoContainer);
 
   const removeButton = createCustomElement(
@@ -97,6 +97,7 @@ const clicando = async (evento) => {
   saveCartID(id);
   const elemento = createCartProductElement(await fetchProduct(id));
   document.querySelector('.cart__products').appendChild(elemento);
+  priceTotal();
 };
 
 /**

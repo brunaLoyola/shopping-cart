@@ -2,7 +2,7 @@ import { searchCep } from './helpers/cepFunctions';
 import './style.css';
 import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement, createCartProductElement } from './helpers/shopFunctions';
-import { getSavedCartIDs } from './helpers/cartFunctions';
+import { getSavedCartIDs, priceTotal } from './helpers/cartFunctions';
 
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 const section = document.querySelector('.products');
@@ -43,6 +43,7 @@ const onLoad = async () => {
   const produtos = ids.map(async (produto) => {
     const retorno = await fetchProduct(produto);
     seletor.appendChild(createCartProductElement(retorno));
+    priceTotal();
   });
   return produtos;
 };
